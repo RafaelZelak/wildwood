@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Wildwood · Ecosystem Simulator</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<canvas id="scene" aria-label="Interactive ecosystem. Drag to pan, scroll to zoom and select organisms to inspect them."></canvas>
+<div id="vignette"></div>
+<header class="panel flex">
+<svg viewBox="0 0 40 40" width="36" height="36" fill="currentColor" aria-hidden="true"><path d="M15 1 4 17h5L1 28h11v7h5v-7h6l-6-8h4l-4-6h6z" fill="#a7ef7e"/><path d="M28 9 19 22h4l-7 10h10v5h4v-5h10l-7-10h4z" fill="#56d599"/></svg>
+<strong>Wildwood</strong><div class="divider"></div><span id="live">Live</span>
+</header>
+<button class="panel flex" id="climate" title="Change season and weather"></button>
+<nav class="flex">
+<button class="panel flex" id="behavior" aria-label="Behavior" title="Behavior and habitats"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M10.5 8 6.5 15M13.5 8l4 7M8 18h8"/></svg><span>Behavior</span></button>
+<button class="panel" id="guide" aria-label="Field guide" title="Field guide" data-icon="circle-help"></button>
+<button class="panel" id="settings" aria-label="Simulation settings" title="Simulation settings" data-icon="sliders-horizontal"></button>
+<button class="panel" id="full" aria-label="Fullscreen" title="Fullscreen" data-icon="maximize"></button>
+</nav>
+<section class="panel" id="population">
+<button id="collapse" class="flex"><i data-icon="activity"></i>Evolution<i data-icon="chevron-up"></i></button>
+<div id="rows"></div>
+<div id="gen" class="flex"><i data-icon="dna"></i>Generation<b id="generation"></b></div>
+<button id="overviewOpen"><strong>Global dashboard</strong><div id="quickDiet"></div></button>
+<button id="labOpen"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 3h8M10 3v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3M7 14h10"/></svg>Evolution lab</button>
+<button id="birthLog" hidden></button>
+<button id="huntLog" hidden></button>
+</section>
+<div class="flex" id="actions">
+<button class="panel flex primary" id="add"><i data-icon="plus"></i>Add life</button>
+<button class="panel flex" id="stats"><i data-icon="chart-line"></i>Insights</button>
+</div>
+<div id="time" class="panel flex">
+<button id="play" aria-label="Pause"></button>
+<div id="speeds" class="flex"><button>1×</button><button>2×</button><button>5×</button><button>10×</button><button>30×</button></div>
+<div class="divider"></div>
+<button id="reset" title="Restart simulation" aria-label="Restart simulation" data-icon="rotate-ccw"></button>
+</div>
+<button class="panel" id="atlas" aria-label="World atlas" title="Explore biomes and natural shelters">
+<canvas id="mini" width="224" height="164"></canvas>
+<span><i id="region"></i><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8V3H8 M12 3H17V8 M17 12V17H12 M8 17H3V12"/></svg></span>
+</button>
+<div id="camera">
+<div class="panel">
+<button data-icon="plus" id="zoomIn" title="Zoom in" aria-label="Zoom in"></button>
+<button data-icon="minus" id="zoomOut" title="Zoom out" aria-label="Zoom out"></button>
+</div>
+<button data-icon="rotate-cw" class="panel" id="orbit" title="Rotate camera" aria-label="Rotate camera"></button>
+<button data-icon="focus" class="panel" id="home" title="Reset camera" aria-label="Reset camera"></button>
+</div>
+<aside class="panel" hidden></aside>
+<div id="notice" class="panel" role="status" hidden></div>
+<dialog class="panel"></dialog>
+<script type="module" src="app.mjs"></script>
+</body></html>
